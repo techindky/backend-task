@@ -9,5 +9,6 @@ public interface DealerService {
     List<DealerDto> getAllDealers();
     DealerDto updateDealer(Long id, DealerDto dealerDto);
     void deleteDealer(Long id);
+    void upgradeDealerAccount(Long id);
 }
 

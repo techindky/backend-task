@@ -5,10 +5,7 @@ import backend.task.model.PaymentResponse;
 import backend.task.service.PaymentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -20,5 +17,10 @@ public class PaymentController {
     @PostMapping("/initiate")
     public ResponseEntity<PaymentResponse> initiatePayment(@RequestBody PaymentRequest paymentRequest) {
         return ResponseEntity.ok(paymentService.initiatePayment(paymentRequest));
+    }
+
+    @GetMapping("/check-status/{paymentId}")
+    public ResponseEntity<PaymentResponse> checkStatus(@PathVariable Long paymentId) {
+        return ResponseEntity.ok(paymentService.checkStatus(paymentId));
     }
 }

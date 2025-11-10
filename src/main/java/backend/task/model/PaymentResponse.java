@@ -4,10 +4,12 @@ import backend.task.entity.PaymentEntity;
 import backend.task.enums.PaymentMethod;
 import backend.task.enums.PaymentStatus;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class PaymentResponse {
     private Long paymentId;
     private Long dealerId;

@@ -27,8 +27,9 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public Map<String, Object> registerDealer(DealerDto dealerDto) {
-        if (dealerRepository.findByUsername(dealerDto.getUsername()).isPresent()) {
-            return Map.of("error", "Username already exists");
+        if (dealerRepository.existsByUsername(dealerDto.getUsername()) ||
+                dealerRepository.existsByEmail(dealerDto.getEmail())) {
+            return Map.of("error", "Username or email already exists");
         }
         DealerEntity dealer = new DealerEntity();
         dealer.setUsername(dealerDto.getUsername());

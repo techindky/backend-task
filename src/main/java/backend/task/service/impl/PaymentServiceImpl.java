@@ -5,6 +5,7 @@ import backend.task.enums.PaymentStatus;
 import backend.task.model.PaymentRequest;
 import backend.task.model.PaymentResponse;
 import backend.task.repository.PaymentRepository;
+import backend.task.service.DealerService;
 import backend.task.service.PaymentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,8 @@ import java.util.concurrent.Executors;
 public class PaymentServiceImpl implements PaymentService {
 
     private final PaymentRepository paymentRepository;
+
+    private final DealerService dealerService;
 
     /** We can use scheduling to do the same task of updating the status of payment but since
      we have only 5sec interval and no other specific param, implementing scheduling may
@@ -36,6 +39,7 @@ public class PaymentServiceImpl implements PaymentService {
             try {
                 Thread.sleep(5000L);
                 payment.setStatus(PaymentStatus.SUCCESS);
+                dealerService.upgradeDealerAccount(paymentRequest.getDealerId());
                 paymentRepository.save(payment);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -45,6 +49,12 @@ public class PaymentServiceImpl implements PaymentService {
         });
 
         return new PaymentResponse(payment);
+    }
+
+    @Override
+    public PaymentResponse checkStatus(Long paymentId) {
+        return paymentRepository.findById(paymentId).map(PaymentResponse::new)
+                .orElseThrow(() -> new RuntimeException("No payment details found with given id"));
     }
 }
 
