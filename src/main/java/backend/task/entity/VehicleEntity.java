@@ -15,6 +15,7 @@ public class VehicleEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true)
     private String model;
 
     private Double price;
@@ -22,7 +23,7 @@ public class VehicleEntity {
     @Enumerated(EnumType.STRING)
     private VehicleStatus status;
 
-    @ManyToOne
-    @JoinColumn(name = "dealer_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dealer_id")
     private DealerEntity dealer;
 }

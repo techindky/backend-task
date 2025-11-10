@@ -1,14 +1,13 @@
 package backend.task.service;
 
-import backend.task.model.Dealer;
+import backend.task.model.DealerDto;
 
 import java.util.List;
 
 public interface DealerService {
-    Dealer createDealer(Dealer dealer);
-    Dealer getDealerById(Long id);
-    List<Dealer> getAllDealers();
-    Dealer updateDealer(Long id, Dealer dealerDetails);
+    DealerDto getDealerById(Long id);
+    List<DealerDto> getAllDealers();
+    DealerDto updateDealer(Long id, DealerDto dealerDto);
     void deleteDealer(Long id);
 }
 

@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class Dealer {
+public class DealerDto extends Credentials{
     private String name;
     private String email;
     private SubscriptionType subscriptionType;

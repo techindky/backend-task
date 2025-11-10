@@ -1,8 +1,9 @@
 package backend.task.controller;
 
-import backend.task.entity.DealerEntity;
-import backend.task.repository.DealerRepository;
+import backend.task.model.DealerDto;
+import backend.task.service.DealerService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -11,38 +12,27 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DealerController {
 
-    private final DealerRepository dealerRepository;
-
-    @PostMapping
-    public DealerEntity createDealer(@RequestBody DealerEntity dealer) {
-        return dealerRepository.save(dealer);
-    }
+    private final DealerService dealerService;
 
     @GetMapping
-    public List<DealerEntity> getAllDealers() {
-        return dealerRepository.findAll();
+    public ResponseEntity<List<DealerDto>> getAllDealers() {
+        return ResponseEntity.ok(dealerService.getAllDealers());
     }
 
     @GetMapping("/{id}")
-    public DealerEntity getDealerById(@PathVariable Long id) {
-        return dealerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Dealer not found with id " + id));
+    public ResponseEntity<DealerDto> getDealerById(@PathVariable Long id) {
+        return ResponseEntity.ok(dealerService.getDealerById(id));
     }
 
     @PutMapping("/{id}")
-    public DealerEntity updateDealer(@PathVariable Long id, @RequestBody DealerEntity dealerDetails) {
-        DealerEntity dealer = dealerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Dealer not found"));
-
-        dealer.setName(dealerDetails.getName());
-        dealer.setEmail(dealerDetails.getEmail());
-        dealer.setSubscriptionType(dealerDetails.getSubscriptionType());
-        return dealerRepository.save(dealer);
+    public ResponseEntity<DealerDto> updateDealer(@PathVariable Long id, @RequestBody DealerDto dealerDto) {
+        return ResponseEntity.ok(dealerService.updateDealer(id, dealerDto));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteDealer(@PathVariable Long id) {
-        dealerRepository.deleteById(id);
+    public ResponseEntity<String> deleteDealer(@PathVariable Long id) {
+        dealerService.deleteDealer(id);
+        return ResponseEntity.ok("Deleted Successfully");
     }
 }
 

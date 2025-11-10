@@ -1,34 +1,30 @@
 package backend.task.service.impl;
 
-
-import backend.task.model.Dealer;
+import backend.task.model.DealerDto;
+import backend.task.repository.DealerRepository;
 import backend.task.service.DealerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class DealerServiceImpl implements DealerService {
-    
+
+    private final DealerRepository dealerRepository;
+
     @Override
-    public Dealer createDealer(Dealer dealer) {
+    public DealerDto getDealerById(Long id) {
         return null;
     }
 
     @Override
-    public Dealer getDealerById(Long id) {
-        return null;
-    }
-
-    @Override
-    public List<Dealer> getAllDealers() {
+    public List<DealerDto> getAllDealers() {
         return List.of();
     }
 
     @Override
-    public Dealer updateDealer(Long id, Dealer dealerDetails) {
+    public DealerDto updateDealer(Long id, DealerDto dealerDto) {
         return null;
     }
 
@@ -37,3 +33,4 @@ public class DealerServiceImpl implements DealerService {
 
     }
 }
+
